@@ -3,410 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATOSS Proof Desk prototype</title>
-<meta name="description" content="A clickable concept prototype for a product marketing breakdown of ATOSS: a fit finder, battlecards with evidence labels, a claim checker and a launch kit tracker. Built from public sources. Not an official ATOSS product.">
+<title>Shift Swap Assistant, a concept for the ATOSS WFI Agent</title>
+<meta name="description" content="Concept prototype: an employee cannot work a shift, the assistant finds who can cover and checks the working time rules, and the manager approves. Not an official ATOSS product.">
 <style>
-:root{
-  --bg:#F3F5F9; --surface:#FFFFFF; --ink:#14213D; --muted:#546079; --line:#DDE2EC;
-  --accent:#0F6B63; --accent-soft:#DDF3F0; --navy:#14213D;
-  --ok:#14703A; --ok-soft:#E1F4E8; --warn:#8A5300; --warn-soft:#FFF3D6; --bad:#B42318; --bad-soft:#FDE8E6; --info:#1F4FBF; --info-soft:#E6EEFD;
-  --font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
-}
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0B1220; --surface:#121B2E; --ink:#EAF0FF; --muted:#A3B0CC; --line:#25314E;
-  --accent:#4FD1C5; --accent-soft:#12383A; --navy:#EAF0FF;
-  --ok:#4ADE80; --ok-soft:#10301F; --warn:#FBBF24; --warn-soft:#3A2D0B; --bad:#FF8A80; --bad-soft:#3F1714; --info:#8FB0FF; --info-soft:#1A2850; color-scheme:dark;}}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
-button,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
+:root{--bg:#F3F5F9;--surface:#FFF;--ink:#14213D;--muted:#4F5B73;--line:#D9DFEA;--accent:#0F6B63;--accent-soft:#DDF3F0;
+--ok:#14703A;--ok-soft:#E1F4E8;--bad:#B42318;--bad-soft:#FDE8E6;--warn:#8A5300;--warn-soft:#FFF3D6;--off:#EEF1F6;
+--e:#DCEBFF;--l:#FFE9C7;--n:#E4DDFB;--font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1220;--surface:#121B2E;--ink:#EAF0FF;--muted:#A9B5D0;--line:#26324F;--accent:#4FD1C5;--accent-soft:#12383A;
+--ok:#4ADE80;--ok-soft:#10301F;--bad:#FF8A80;--bad-soft:#3F1714;--warn:#FBBF24;--warn-soft:#3A2D0B;--off:#182238;--e:#1C3358;--l:#4A3513;--n:#33285C;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}h1,h2,h3,p{margin:0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-h1,h2,h3,p{margin:0;text-wrap:balance}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
-header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
-.brand h1{font-size:26px;font-weight:800;line-height:1.15}
-.brand p{color:var(--muted);max-width:62ch;margin-top:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
 .flag{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--warn);color:var(--warn);border-radius:999px;padding:3px 10px;margin-bottom:8px}
-nav{display:flex;gap:6px;margin:18px 0 16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.tab{border:0;background:none;padding:10px 14px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
-.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
-@media (max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card + .card{margin-top:14px}
-.q{margin-bottom:16px}
-.q b{display:block;margin-bottom:8px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px}
-.opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-@media (prefers-color-scheme:dark){.opt[aria-pressed="true"]{color:#06201E}}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.big{font-size:26px;font-weight:800;line-height:1.15;margin:4px 0 6px}
-.sub{color:var(--muted)}
-ul.plain{margin:8px 0 0;padding-left:20px}
-ul.plain li{margin:6px 0}
-.chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;white-space:nowrap;vertical-align:1px;margin-right:6px}
-.chip.review{background:var(--ok-soft);color:var(--ok)}
-.chip.analyst{background:var(--info-soft);color:var(--info)}
-.chip.vendor{background:var(--line);color:var(--muted)}
-.chip.hyp{background:var(--warn-soft);color:var(--warn)}
-.chip.gap{background:var(--bad-soft);color:var(--bad)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin-bottom:14px;font-size:13px;color:var(--muted)}
-.btn{border:0;border-radius:999px;background:var(--navy);color:var(--surface);font-weight:700;padding:10px 16px}
+h1{font-size:28px;line-height:1.15;font-weight:800}
+.lead{color:var(--muted);max-width:64ch;margin-top:6px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--surface);font-weight:800;font-size:13px;margin-right:8px}
+.steps li.on{border-color:var(--accent);background:var(--accent-soft)}
+@media (max-width:720px){.steps{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:18px;margin-bottom:4px}.sub{color:var(--muted);font-size:14px}
+.tw{overflow-x:auto;margin-top:10px}
+table{border-collapse:separate;border-spacing:4px;width:100%;min-width:560px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:center;font-weight:700;padding:2px}
+th:first-child,td:first-child{text-align:left}
+.who b{display:block;font-size:14px}.who span{font-size:12px;color:var(--muted)}
+.cell{width:100%;min-height:42px;border:2px solid transparent;border-radius:10px;font-weight:700;font-size:13px;background:var(--off);color:var(--muted)}
+.cell.E{background:var(--e);color:var(--ink)}.cell.L{background:var(--l);color:var(--ink)}.cell.N{background:var(--n);color:var(--ink)}
+.cell small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.cell.sel{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad-soft)}
+.cell.taker{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok-soft)}
+.cell:disabled{cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bubble{background:var(--accent-soft);border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:600}
+.cand{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.cand.pass{border-color:var(--ok)}.cand.chosen{background:var(--ok-soft)}
+.top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.best{background:var(--accent);color:var(--surface)}
+ul.checks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+ul.checks li{display:flex;gap:8px;align-items:baseline}
+.btn{border:0;border-radius:999px;background:var(--ink);color:var(--surface);font-weight:700;padding:9px 16px}
 .btn.alt{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
-.btn.sm{padding:6px 12px;font-size:13px}
-.note{font-size:13px;color:var(--muted);margin-top:12px}
-.list{display:flex;flex-direction:column;gap:8px}
-.rival{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 14px}
-.rival[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
-.rival b{display:block}
-.rival span{font-size:13px;color:var(--muted)}
-.sec{margin-top:16px}
-.sec h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.bars{margin-top:10px;display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:130px 1fr 56px;gap:10px;align-items:center;font-size:14px}
-.track{background:var(--bg);border-radius:8px;height:18px;overflow:hidden}
-.fill{height:100%;border-radius:8px;background:var(--muted);min-width:3px}
-.fill.us{background:var(--accent)}
-.num{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
-textarea{width:100%;min-height:130px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;resize:vertical}
-.out{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
-mark{border-radius:4px;padding:0 2px;color:inherit}
-mark.high{background:var(--bad-soft);outline:1px solid var(--bad)}
-mark.med{background:var(--warn-soft);outline:1px solid var(--warn)}
-mark.info{background:var(--info-soft);outline:1px solid var(--info)}
-.verdict{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
-.verdict.high{background:var(--bad-soft);color:var(--bad)}
-.verdict.med{background:var(--warn-soft);color:var(--warn)}
-.verdict.info{background:var(--info-soft);color:var(--info)}
-.verdict.ok{background:var(--ok-soft);color:var(--ok)}
-.flags{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.flags li{display:flex;gap:8px;align-items:flex-start}
-.prog{height:12px;background:var(--bg);border-radius:999px;overflow:hidden;margin:8px 0 4px}
-.prog i{display:block;height:100%;background:var(--accent)}
-table{width:100%;border-collapse:collapse}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
-td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-td small{display:block;color:var(--muted)}
-select{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 8px}
-.stale{color:var(--bad);font-weight:700}
-.tablewrap{overflow-x:auto}
-.live{min-height:24px;margin-top:10px;font-weight:700;color:var(--bad)}
-footer{margin-top:28px;font-size:13px;color:var(--muted)}
-footer a{color:var(--accent)}
-footer ul{padding-left:18px;margin:6px 0}
+.btn.go{background:var(--ok);color:#fff}.btn.no{background:var(--surface);color:var(--bad);border:1.5px solid var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.done{background:var(--ok-soft);border:1px solid var(--ok);border-radius:12px;padding:12px;margin-bottom:14px;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+footer{margin-top:24px;font-size:13px;color:var(--muted)}footer a{color:var(--accent)}footer ul{padding-left:18px;margin:6px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="brand">
-      <span class="flag">Concept prototype, not an official ATOSS product</span>
-      <h1>ATOSS Proof Desk</h1>
-      <p>How a product marketing team could give sellers answers they can trust: which product fits, how to handle a competitor, whether a claim has a source, and whether a launch kit is ready. Built from public sources as of 17 December 2026.</p>
-    </div>
-  </header>
-  <nav id="tabs" role="tablist" aria-label="Proof Desk sections"></nav>
+  <span class="flag">Concept prototype, not an official ATOSS product</span>
+  <h1>Shift Swap Assistant</h1>
+  <p class="lead">An employee cannot work a shift. The assistant finds who can cover it, checks the working time rules, and the manager approves with one click. Nothing changes without that approval.</p>
+  <ol class="steps" id="steps"></ol>
   <main id="view"></main>
   <footer>
-    <b>Sources used</b>
+    <b>Why these rules and this idea</b>
     <ul>
-      <li><a href="https://www.g2.com/products/atoss/reviews">G2, ATOSS</a>, <a href="https://www.capterra.com/p/196305/ATOSS-Workforce-Management/">Capterra, ATOSS</a>, <a href="https://www.gartner.com/reviews/product/atoss-staff-efficiency-suite">Gartner Peer Insights, ATOSS</a></li>
-      <li><a href="https://www.g2.com/products/quinyx/reviews_and_filters">G2, Quinyx</a>, <a href="https://www.g2.com/compare/quinyx-vs-ukg-pro">G2, Quinyx vs UKG Pro</a>, <a href="https://omr.com/de/reviews/product/crewmeister">OMR, Crewmeister</a>, <a href="https://omr.com/de/reviews/product/crewmeister/alternatives">OMR, alternatives</a>, <a href="https://trusted.de/crewmeister">trusted.de, Crewmeister test</a></li>
-      <li><a href="https://nucleusresearch.com/news/nucleus-research-releases-2026-wfm-technology-value-matrix/">Nucleus Research 2026 WFM Value Matrix</a>, <a href="https://www.gartner.com/doc/8379681">Gartner Magic Quadrant abstract</a>, <a href="https://www.ukg.com/company/newsroom/ukg-named-leader-2026-gartner-magic-quadrant-workforce-management-wfm-technology">UKG newsroom</a>, <a href="https://blog.workday.com/en-us/2026-gartner-magic-quadrant-workforce-management.html">Workday blog</a></li>
-      <li><a href="https://www.boerse-online.de/dpa-afx/gnw-news-atoss-treibt-workforce-management-mit-neuen-agentischen-ki-funktionen-voran-569864.html">ATOSS WFI Agent announcement, 1 Dec 2026</a>, <a href="https://www.atoss.com/en/solutions">ATOSS solutions</a>, <a href="https://www.sap.com/products/hcm/partners/atoss-software-se-atoss-staff-efficiency-suite.html">SAP partner page</a></li>
+      <li>Rest and break rules: <a href="https://www.gesetze-im-internet.de/arbzg/BJNR117100994.html">Arbeitszeitgesetz, sections 3 to 5</a> (11 hours rest, 30 minute break over 6 hours, 8 hours a day, up to 10 on average). The 48 hour week limit follows the <a href="https://www.hensche.de/Arbeitsrecht_aktuell_ArbeitszeitG_Umsetzung_Richtlinie.html">EU working time rules</a>.</li>
+      <li>Rest time in practice: <a href="https://www.baua.de/DE/Themen/Arbeitsgestaltung/Gefaehrdungsbeurteilung/Handbuch-Gefaehrdungsbeurteilung/Expertenwissen/Arbeitszeitgestaltung/Arbeitszeitgestaltung.html">BAuA</a> reports that about 16% of employees get under 11 hours of rest at least once a month.</li>
+      <li>Gap in a sister product: <a href="https://trusted.de/crewmeister">trusted.de test of Crewmeister</a> (ATOSS owned) found no warnings for maximum hours, breaks or the 11 hour rest period.</li>
+      <li>Competitors already offer swaps with rule checks: <a href="https://apps.adp.com/en-US/apps/326632/Quinyx/features">Quinyx shift swapping and bidding</a>, <a href="https://www.quinyx.com/solutions/compliance">Quinyx real time compliance warnings</a>, <a href="https://www.workjam.com/library/shift-bidding">WorkJam</a>, <a href="https://workforce.com/software/shift-swapping">Workforce.com</a>.</li>
+      <li>What ATOSS announced: <a href="https://www.boerse-online.de/dpa-afx/gnw-news-atoss-treibt-workforce-management-mit-neuen-agentischen-ki-funktionen-voran-569864.html">WFI Agent, 1 December 2026</a>. It shows vacation requests checked against staffing needs, qualifications and contracts, with approval by authorised people. The announcement does not mention shift swaps.</li>
     </ul>
-    Concept by Meet Shah, written as a working sample for the Working Student Product Marketing Management application. Review counts change. The fit rules, kit statuses and every item labelled Hypothesis are illustrative.
+    The roster, names and the late shift licence rule are made up for the demo. The checks are fixed rules, not AI. Concept by Meet Shah.
   </footer>
 </div>
-
 <script>
 (function(){
-  var TODAY = '2026-12-17', RELEASE = '2026-12-01';
-  var LABELS = {review:'Public review', analyst:'Analyst', vendor:'Vendor statement', hyp:'Hypothesis', gap:'Proof gap'};
-
-  /* ---------- data ---------- */
-  var QUESTIONS = [
-    {k:'size', q:'How many employees?', o:[['s','Under 50'],['m','50 to 1,000'],['l','Over 1,000']]},
-    {k:'reach', q:'How many countries?', o:[['one','One country'],['multi','Several countries']]},
-    {k:'need', q:'What is the main need?', o:[['time','Time tracking and leave'],['shift','Shift planning by demand and skills'],['forecast','Forecasting and labour law rules across sites']]},
-    {k:'tool', q:'What else is the buyer looking at?', o:[['none','Spreadsheets or nothing yet'],['quinyx','Quinyx'],['ukg','UKG'],['workday','Workday'],['papershift','Papershift'],['clockodo','Clockodo']]}
+  var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  var SH={E:{name:'Early',t:'06:00 to 14:00',s:6},L:{name:'Late',t:'14:00 to 22:00',s:14},N:{name:'Night',t:'22:00 to 06:00',s:22},'-':{name:'Off'}};
+  var LEN=8, WEEK_MAX=48, REST_MIN=11;
+  var PEOPLE=[
+    {n:'Anna', fork:true,  r:'EEELL--'},
+    {n:'Ben',  fork:true,  r:'LLL--EE'},
+    {n:'Chloe',fork:true,  r:'--N-E--'},
+    {n:'David',fork:false, r:'EE---E-'},
+    {n:'Eva',  fork:true,  r:'EEE-LLL'},
+    {n:'Farid',fork:true,  r:'-L--L--'}
   ];
-  var PRODUCTS = {
-    crew:{name:'Crewmeister', line:'Cloud time tracking, shift planning and leave for small and growing teams.',
-      ask:['How many people clock in, and from where: office, mobile or field?','Do you need shift plans or only time records?','Who sets up holidays and working time rules today?'],
-      notfit:'Several working time rules per group, or planning against forecast demand.',
-      proof:[['review','OMR shows a 4.6 average from several hundred reviews.'],['hyp','One independent test found no rest period warnings. Confirm with product before claiming compliance support.']]},
-    atc:{name:'ATOSS Time Control', line:'Time recording, workforce scheduling, project tracking, employee self service, access control and a mobile app for mid-sized companies.',
-      ask:['Which working time models and exceptions do you run today?','Do you need terminals, access control or project time tracking?','Which payroll or HR system should receive the data?'],
-      notfit:'Planning across many countries with demand forecasting, or a tiny team that only needs a simple clock.',
-      proof:[['vendor','The module list comes from ATOSS and reseller product pages.'],['gap','The Time Control iPhone app has too few ratings for the App Store to show an overview.']]},
-    ases:{name:'ATOSS Staff Efficiency Suite', line:'Demand and cost based workforce planning for the most complex requirements, multi-client and international.',
-      ask:['How many sites and countries, and which labour law and works council rules apply?','How does demand change by hour or day, and who plans against it today?','Which HR or ERP system must it connect to, and who owns the data?'],
-      notfit:'A single site with simple time recording. It would be heavier than needed.',
-      proof:[['analyst','Named a Representative Vendor in Gartner\'s 2024 Market Guide, and included in Gartner\'s 2026 Magic Quadrant research. I cannot see its position.'],['analyst','Nucleus Research 2026 lists ATOSS as a Core Provider, a label described as suited to basic needs.'],['gap','Two reviews each on G2 and Capterra.']]}
-  };
-  var RIVALS = {
-    quinyx:{name:'Quinyx', type:'Frontline workforce management',
-      gap:{atoss:2, rival:522, site:'G2', rname:'Quinyx', note:'The ATOSS Staff Efficiency Suite has 2 reviews on G2, rated 4.0. Quinyx has 522, rated 4.3.'},
-      pitch:[['vendor','Describes itself as workforce management built for frontline industries, fast to deploy and easy to adopt.']],
-      strong:[['review','G2 reviewers most often praise ease of use and an intuitive interface.'],['analyst','Nucleus Research 2026 ranks Quinyx as an Expert, above ATOSS as a Core Provider.']],
-      weak:[['review','Reviewers mention limited reporting and missing features (9 mentions) and scheduling issues (11 mentions) on G2.'],['review','On G2 comparison data, setup scores 7.6 against 8.7 for When I Work.']],
-      win:[['hyp','Large organisations with complex rules and several countries, where planners need forecast based planning and labour law depth.'],['vendor','ATOSS presents the Suite as the answer to the most complex requirements and says it is multi-client capable.']],
-      watch:[['gap','A buyer who checks peer reviews finds 2 for ATOSS and 522 for Quinyx.']],
-      ask:'How much of your reporting can planners build themselves, and what do you need for works council or audit requests?',
-      avoid:'Do not say Quinyx is hard to use. Its reviews say the opposite.'},
-    ukg:{name:'UKG', type:'Workforce operating platform with HR, pay and WFM',
-      gap:{atoss:2, rival:684, site:'G2', rname:'UKG Pro', note:'684 G2 reviews rate UKG Pro for time, attendance and PTO. The ATOSS Suite has 2 reviews in total.'},
-      pitch:[['vendor','Calls itself an AI first workforce operating platform that joins HR, pay and workforce management, with Bryte AI and a Workforce Intelligence Hub.']],
-      strong:[['vendor','UKG says it was named a Leader in Gartner\'s first Magic Quadrant for WFM technology (14 September 2026).'],['analyst','Nucleus Research 2026 lists UKG Pro WFM as a Leader.']],
-      weak:[['review','G2 reviewers of UKG Pro mention poor customer support (46 mentions) and products that are not user friendly (45 mentions), next to praise for ease of use (176).']],
-      win:[['hyp','Buyers who want a specialist WFM vendor with European labour law depth, not a full HR and payroll platform.'],['vendor','ATOSS says managers approve every WFI Agent suggestion and personal data is pseudonymised before it reaches the language model.']],
-      watch:[['analyst','Nucleus calls UKG a Leader and ATOSS a Core Provider. Prepare an answer for this.'],['hyp','UKG already uses the words Workforce Intelligence Hub. Check the naming overlap with brand and legal.']],
-      ask:'How long do planners wait for support answers, and who owns configuration after go live?',
-      avoid:'Do not say UKG is not a Leader. Both Gartner research and Nucleus place it there.'},
-    workday:{name:'Workday', type:'HCM suite with built in workforce management',
-      gap:{atoss:2, rival:1758, site:'GetApp', rname:'Workday HCM', note:'Workday HCM has 1,758 reviews on GetApp (4.5 of 5) but covers far more than WFM. The ATOSS Suite has 2.'},
-      pitch:[['vendor','Positions workforce management inside its unified HCM suite and says its Workforce Management Agent runs on its Sana AI layer.']],
-      strong:[['vendor','Workday says it was named a Leader in Gartner\'s first WFM Magic Quadrant.'],['review','Workday HCM has a 4.5 average on GetApp, though not specific to WFM.']],
-      weak:[['hyp','A suite can lag a specialist on shift rules and forecasting depth. This needs proof from a real deal before it is said.']],
-      win:[['vendor','SAP\'s site lists an integration certification for ATOSS, which shows ATOSS can sit beside a core HR system.'],['hyp','Whether the same holds for Workday needs a check with product.']],
-      watch:[['gap','Workday has a far larger public review base than ATOSS, even if it is not WFM specific.']],
-      ask:'Which shift, qualification and forecast rules do you need that your HR suite team has confirmed it can do?',
-      avoid:'Do not claim Workday lacks WFM. It is a named Leader by its own statement.'},
-    papershift:{name:'Papershift', type:'Cloud HR with time tracking and shift planning',
-      gap:{atoss:760, rival:240, site:'OMR', rname:'Papershift', aname:'Crewmeister', note:'Crewmeister has about three times as many reviews on OMR as Papershift (760 against 240).'},
-      pitch:[['vendor','Describes itself as cloud HR software for time tracking, shift planning and personnel management, ideal for shift based teams.']],
-      strong:[['review','4.3 of 5 on OMR from 240 reviews.']],
-      weak:[['hyp','Price on request can slow small buyers who want to compare quickly.']],
-      win:[['review','Crewmeister has a 4.6 average on OMR from 760 reviews.'],['review','A trusted.de test praised its shift planner and apps and its low entry price.']],
-      watch:[['review','The same test found setup cumbersome, one global working time rule, and no warnings for rest periods. Papershift could use this.']],
-      ask:'What happens when you grow past your current size: do you have to switch tools?',
-      avoid:'Do not claim legal compliance support for Crewmeister until product confirms rest period warnings.'},
-    clockodo:{name:'Clockodo', type:'Cloud time tracking',
-      gap:{atoss:760, rival:1042, site:'OMR', rname:'Clockodo', aname:'Crewmeister', note:'Clockodo has about 1,042 reviews on OMR (4.7). Crewmeister has 760 (4.6). Counts shift a little between page snapshots.'},
-      pitch:[['vendor','Cloud time tracking with a stopwatch, absence management and project time tracking, listed from 0 euros on OMR.']],
-      strong:[['review','4.7 of 5 on OMR from about 1,000 reviews.'],['review','trusted.de names it best for small businesses and freelancers.']],
-      weak:[['hyp','The focus looks like time and project tracking, not shift planning. Check before saying it.']],
-      win:[['review','Crewmeister has a shift planner and mobile apps that the trusted.de test rated well.'],['hyp','Teams that need shift plans, not only time records.']],
-      watch:[['review','Per the same test, the Crewmeister shift planner costs extra.']],
-      ask:'Do you plan shifts, or only record hours?',
-      avoid:'Do not say Crewmeister is better rated. Clockodo\'s average is higher.'}
-  };
-  var RULES = [
-    {re:/\b(best|#1|number one|market leader|leading provider|leader|unmatched|unrivall?ed|world-class|most advanced)\b/gi, sev:'med', msg:'Superlative. Needs an independent source such as an analyst report or reviews, or rephrase. Do not call ATOSS a Gartner Leader unless the report says so.'},
-    {re:/\b\d+(?:[.,]\d+)?\s?(?:%|percent|x|times|hours?|minutes?|days?|weeks?|months?)/gi, sev:'med', msg:'Number without a source. Add the source and its date.'},
-    {re:/\b(automatically approves?|fully automated|autonomous(?:ly)?|without human|no human|hands-free)\b/gi, sev:'high', msg:'Conflicts with what ATOSS says about the WFI Agent: it suggests, and authorised people approve. Rephrase.'},
-    {re:/\b(100% compliant|fully compliant|legally compliant|always compliant|guarantees?|gesetzeskonform)\b/gi, sev:'high', msg:'Legal claim. Needs legal review and product confirmation first.'},
-    {re:/\b(Quinyx|UKG|Workday|Papershift|Clockodo|Personio)\b[^.]{0,60}\b(worse|slower|hard to use|poor|bad|cannot|can't|lacks?|weak)\b/gi, sev:'high', msg:'Negative claim about a competitor. Needs a public source link and sign off.'},
-    {re:/[\u201C"][^\u201D"]{12,}[\u201D"]/g, sev:'med', msg:'Quote. Needs the source and, for a customer, their approval.'},
-    {re:/workforce intelligence/gi, sev:'info', msg:'UKG uses the words Workforce Intelligence Hub. Check the naming overlap with brand and legal.'},
-    {re:/\b(GDPR|DSGVO|EU AI Act)\b/gi, sev:'info', msg:'Stay with what ATOSS states publicly: personal data pseudonymised before the language model, GDPR processing, AI use cases assessed against the EU AI Act. Do not extend it.'}
-  ];
-  var SAMPLES = [
-    ['Overclaims','ATOSS is the best workforce management software in Europe, and its agent automatically approves vacation requests, saving 30% of planning time.'],
-    ['Clean draft','The WFI Agent suggests which open vacation requests can be approved together and marks the exceptions. Managers review and approve every suggestion.'],
-    ['Competitor claim','Quinyx cannot handle complex labour law rules, so ATOSS is the safer choice.']
-  ];
-  var STATUSES = ['Not started','Draft','Claim check','Approved','Published'];
-  function kitDefault(){ return [
-    {a:'Product presentation for sellers', c:'Deck', o:'Product marketing', s:'Draft', claims:false, d:'2026-11-20'},
-    {a:'Data sheet, German and English', c:'Data sheet', o:'Product marketing', s:'Not started', claims:false, d:null},
-    {a:'Training module: what the agent does and does not do', c:'eLearning', o:'Sales enablement', s:'Draft', claims:false, d:'2026-11-24'},
-    {a:'Battlecards against Workday and UKG', c:'Highspot', o:'Product marketing', s:'Claim check', claims:false, d:'2026-11-28'},
-    {a:'Release notes and seller FAQ', c:'Confluence', o:'Product', s:'Approved', claims:true, d:'2026-12-01'},
-    {a:'Objection handling: data protection and the EU AI Act', c:'Highspot', o:'Legal and product marketing', s:'Draft', claims:false, d:'2026-11-30'},
-    {a:'Customer facing what is new post', c:'Community', o:'Product marketing', s:'Not started', claims:false, d:null},
-    {a:'Customer reference one pager', c:'Data sheet', o:'Customer success', s:'Not started', claims:false, d:null}
-  ]; }
+  var S;
+  function fresh(){ return {roster:PEOPLE.map(function(p){ return p.r.split(''); }), sel:{p:0,d:3}, ask:null, status:'idle', msg:''}; }
+  S=fresh();
 
-  /* ---------- state ---------- */
-  var DEFAULT = {tab:'fit', fit:{size:'m', reach:'one', need:'shift', tool:'quinyx'}, rival:'quinyx', text:SAMPLES[0][1], kit:kitDefault(), msg:''};
-  var S = JSON.parse(JSON.stringify(DEFAULT));
-  var view = document.getElementById('view'), tabsEl = document.getElementById('tabs');
+  function start(d,c){ return d*24+SH[c].s; }
+  function shiftsOf(row){ var a=[]; row.forEach(function(c,d){ if(c!=='-') a.push({d:d,c:c,s:start(d,c),e:start(d,c)+LEN}); }); return a; }
+  function hours(row){ return shiftsOf(row).length*LEN; }
+  function needsFork(c){ return c==='L'||c==='N'; }
 
-  function h(tag, attrs, kids){
-    var el = document.createElement(tag);
-    for (var k in (attrs||{})){
-      var v = attrs[k];
-      if (k==='class') el.className = v;
-      else if (k==='text') el.textContent = v;
-      else if (k.slice(0,2)==='on') el.addEventListener(k.slice(2), v);
-      else if (v===true) el.setAttribute(k,'');
-      else if (v!==false && v!=null) el.setAttribute(k,v);
-    }
-    (kids||[]).forEach(function(c){ if (c==null) return; el.appendChild(typeof c==='string'? document.createTextNode(c): c); });
-    return el;
+  /* checks a person against taking shift (d,c) */
+  function check(pi,d,c){
+    var row=S.roster[pi], p=PEOPLE[pi], res=[], ns=start(d,c), ne=ns+LEN, prevEnd=null, nextStart=null;
+    shiftsOf(row).forEach(function(x){ if(x.e<=ns && (prevEnd===null||x.e>prevEnd)) prevEnd=x.e; if(x.s>=ne && (nextStart===null||x.s<nextStart)) nextStart=x.s; });
+    var overlap=shiftsOf(row).some(function(x){ return x.s<ne && x.e>ns; });
+    var before = prevEnd===null?null:ns-prevEnd, after = nextStart===null?null:nextStart-ne;
+    var restOk = !overlap && (before===null||before>=REST_MIN) && (after===null||after>=REST_MIN);
+    var rt;
+    if(overlap) rt='Already working at that time.';
+    else if(!restOk){ var parts=[]; if(before!==null&&before<REST_MIN) parts.push('only '+before+' h rest before'); if(after!==null&&after<REST_MIN) parts.push('only '+after+' h rest after'); rt=parts.join(' and ')+' (needs '+REST_MIN+' h).'; }
+    else rt=(before===null?'No earlier shift':before+' h rest before')+', '+(after===null?'no later shift':after+' h rest after')+'.';
+    res.push({k:'Rest between shifts',ok:restOk,t:rt});
+    var h=hours(row), hOk=h+LEN<=WEEK_MAX;
+    res.push({k:'Weekly hours',ok:hOk,t:hOk?(h+' h this week, '+(h+LEN)+' h with this shift (limit '+WEEK_MAX+' h).'):('Would reach '+(h+LEN)+' h (limit '+WEEK_MAX+' h).')});
+    var sOk=!needsFork(c)||p.fork;
+    res.push({k:'Qualification',ok:sOk,t:needsFork(c)?(p.fork?'Has the forklift licence this shift needs.':'No forklift licence, and this shift needs one.'):'No special licence needed.'});
+    return {pi:pi,res:res,pass:res.every(function(r){ return r.ok; }),hours:h};
   }
-  function chip(label){ return h('span',{class:'chip '+label, text:LABELS[label]}); }
-  function items(list){ return h('ul',{class:'plain'}, list.map(function(i){ return h('li',{},[chip(i[0]), i[1]]); })); }
-  function legend(){ return h('div',{class:'legend'},[ 'Every statement carries a label:' ].concat(Object.keys(LABELS).map(function(k){ return chip(k); }))); }
-
-  /* ---------- fit finder ---------- */
-  function recommend(f){
-    var sc = {crew:0, atc:0, ases:0}, why = [];
-    if (f.size==='s'){ sc.crew+=3; why.push('Under 50 employees points to a light cloud tool.'); }
-    if (f.size==='m'){ sc.atc+=3; sc.ases+=1; why.push('50 to 1,000 employees is the range Time Control is aimed at.'); }
-    if (f.size==='l'){ sc.ases+=3; sc.atc+=1; why.push('Over 1,000 employees usually brings the rule and reporting depth of the Suite.'); }
-    if (f.reach==='one'){ sc.crew+=1; sc.atc+=1; } else { sc.ases+=3; why.push('Several countries means several sets of labour rules.'); }
-    if (f.need==='time'){ sc.crew+=2; sc.atc+=2; why.push('The main need is time records and leave, which the smaller products cover.'); }
-    if (f.need==='shift'){ sc.atc+=2; sc.ases+=2; why.push('Planning by demand and skills sits with Time Control and the Suite.'); }
-    if (f.need==='forecast'){ sc.ases+=3; why.push('Forecasting with labour law rules across sites is the Suite\'s territory.'); }
-    var order = ['ases','atc','crew'].sort(function(a,b){ return sc[b]-sc[a]; });
-    var top = order[0], second = order[1];
-    return {top:top, second:second, close:(sc[top]-sc[second])<=1, scores:sc, why:why};
-  }
-  function viewFit(){
-    var f = S.fit, r = recommend(f), p = PRODUCTS[r.top];
-    var left = h('div',{class:'card'}, QUESTIONS.map(function(q){
-      return h('div',{class:'q'},[ h('b',{text:q.q}), h('div',{class:'opts', role:'group', 'aria-label':q.q}, q.o.map(function(o){
-        return h('button',{class:'opt',type:'button','aria-pressed':String(f[q.k]===o[0]),text:o[1],onclick:function(){ f[q.k]=o[0]; render(); }});
-      })) ]);
-    }).concat([ h('p',{class:'note',text:'The fit rules are my hypothesis from public product descriptions. They would be replaced with ATOSS\'s own segmentation.'}) ]));
-    var right = h('div',{},[
-      h('div',{class:'card'},[
-        h('div',{class:'eyebrow',text:r.close?'Close call, qualify further':'Recommended'}),
-        h('div',{class:'big',text:p.name}),
-        h('p',{class:'sub',text:p.line}),
-        r.close ? h('p',{class:'note',text:'The next best is '+PRODUCTS[r.second].name+'. Ask the first two questions below before choosing.'}) : null,
-        h('div',{class:'sec'},[ h('h3',{text:'Why'}), h('ul',{class:'plain'}, r.why.map(function(w){ return h('li',{text:w}); })) ]),
-        h('div',{class:'sec'},[ h('h3',{text:'Ask next'}), h('ul',{class:'plain'}, p.ask.map(function(w){ return h('li',{text:w}); })) ]),
-        h('div',{class:'sec'},[ h('h3',{text:'Not a fit if'}), h('p',{text:p.notfit}) ]),
-        h('div',{class:'sec'},[ h('h3',{text:'Proof you can cite'}), items(p.proof) ])
-      ]),
-      (f.tool!=='none') ? h('div',{class:'card'},[
-        h('b',{text:'The buyer is also looking at '+RIVALS[f.tool].name+'.'}),
-        h('p',{class:'sub',text:RIVALS[f.tool].type}),
-        h('button',{class:'btn sm',type:'button',style:'margin-top:10px',text:'Open the '+RIVALS[f.tool].name+' battlecard',onclick:function(){ S.rival=f.tool; S.tab='cards'; render(); }})
-      ]) : null
-    ]);
-    return [ legend(), h('div',{class:'grid'},[left,right]) ];
+  function candidates(){
+    var d=S.sel.d, c=S.roster[S.sel.p][d], out=[];
+    PEOPLE.forEach(function(p,i){ if(i!==S.sel.p) out.push(check(i,d,c)); });
+    out.sort(function(a,b){ return (b.pass-a.pass)||(a.hours-b.hours); });
+    return out;
   }
 
-  /* ---------- battlecards ---------- */
-  function viewCards(){
-    var cur = RIVALS[S.rival], g = cur.gap;
-    var max = Math.max(g.atoss, g.rival);
-    var bar = function(name, n, us){ return h('div',{class:'bar'},[ h('span',{text:name}), h('div',{class:'track'},[ h('div',{class:'fill'+(us?' us':''), style:'width:'+Math.max(1, Math.round(n/max*100))+'%'}) ]), h('span',{class:'num',text:n.toLocaleString('en-US')}) ]); };
-    var list = h('div',{class:'list', role:'group','aria-label':'Competitors'}, Object.keys(RIVALS).map(function(k){
-      return h('button',{class:'rival',type:'button','aria-pressed':String(S.rival===k),onclick:function(){ S.rival=k; render(); }},[ h('b',{text:'vs '+RIVALS[k].name}), h('span',{text:RIVALS[k].type}) ]);
-    }));
-    var card = h('div',{class:'card'},[
-      h('div',{class:'eyebrow',text:'Battlecard'}),
-      h('div',{class:'big',text:'ATOSS vs '+cur.name}),
-      h('div',{class:'sec'},[ h('h3',{text:'Public review count on '+g.site}), h('div',{class:'bars'},[ bar(g.aname||'ATOSS Suite', g.atoss, true), bar(g.rname, g.rival, false) ]), h('p',{class:'note',text:g.note}) ]),
-      h('div',{class:'sec'},[ h('h3',{text:'Their pitch'}), items(cur.pitch) ]),
-      h('div',{class:'sec'},[ h('h3',{text:'Where they are strong'}), items(cur.strong) ]),
-      h('div',{class:'sec'},[ h('h3',{text:'Where they may be weaker'}), items(cur.weak) ]),
-      h('div',{class:'sec'},[ h('h3',{text:'Where ATOSS can win'}), items(cur.win) ]),
-      h('div',{class:'sec'},[ h('h3',{text:'Watch out, where they can attack us'}), items(cur.watch) ]),
-      h('div',{class:'sec'},[ h('h3',{text:'Ask the buyer'}), h('p',{text:cur.ask}) ]),
-      h('div',{class:'sec'},[ h('h3',{text:'Do not say'}), h('p',{text:cur.avoid}) ])
-    ]);
-    return [ legend(), h('div',{class:'grid',style:'grid-template-columns:minmax(0,.8fr) minmax(0,2fr)'},[ list, card ]) ];
-  }
+  function h(tag,attrs,kids){ var el=document.createElement(tag); for(var k in (attrs||{})){ var v=attrs[k]; if(k==='class') el.className=v; else if(k==='text') el.textContent=v; else if(k.slice(0,2)==='on') el.addEventListener(k.slice(2),v); else if(v===true) el.setAttribute(k,''); else if(v!==false&&v!=null) el.setAttribute(k,v); } (kids||[]).forEach(function(c){ if(c==null) return; el.appendChild(typeof c==='string'?document.createTextNode(c):c); }); return el; }
 
-  /* ---------- claim check ---------- */
-  function analyze(text){
-    var found = [];
-    RULES.forEach(function(rule, idx){
-      var re = new RegExp(rule.re.source, rule.re.flags), m;
-      while ((m = re.exec(text)) !== null){ if (m[0].length===0){ re.lastIndex++; continue; } found.push({s:m.index, e:m.index+m[0].length, sev:rule.sev, msg:rule.msg, idx:idx}); }
-    });
-    found.sort(function(a,b){ return a.s-b.s || b.e-a.e; });
-    var kept = [], end = -1;
-    found.forEach(function(f){ if (f.s>=end){ kept.push(f); end = f.e; } });
-    return kept;
-  }
-  function viewClaims(){
-    var flags = analyze(S.text);
-    var rank = {high:3, med:2, info:1}, worst = flags.reduce(function(a,f){ return Math.max(a, rank[f.sev]); }, 0);
-    var verdict = worst===3 ? ['high','Do not publish yet'] : worst===2 ? ['med','Needs sources'] : worst===1 ? ['info','Check the notes'] : ['ok','No flags. A person still reviews it'];
-    var out = h('div',{class:'out','aria-live':'polite'});
-    var pos = 0;
-    flags.forEach(function(f){
-      if (f.s>pos) out.appendChild(document.createTextNode(S.text.slice(pos,f.s)));
-      out.appendChild(h('mark',{class:f.sev, text:S.text.slice(f.s,f.e)}));
-      pos = f.e;
-    });
-    out.appendChild(document.createTextNode(S.text.slice(pos)));
-    var ta = h('textarea',{id:'claim-text','aria-label':'Marketing copy to check'});
-    ta.value = S.text;
-    ta.addEventListener('input', function(){ S.text = ta.value; var pos2 = ta.selectionStart; render(); var again = document.getElementById('claim-text'); if (again){ again.focus(); try{ again.setSelectionRange(pos2,pos2); }catch(e){} } });
-    var left = h('div',{class:'card'},[
-      h('b',{text:'Paste a sentence from a deck, data sheet or post'}),
-      h('div',{class:'opts',style:'margin:10px 0'}, SAMPLES.map(function(s){ return h('button',{class:'opt',type:'button',text:s[0],onclick:function(){ S.text=s[1]; render(); }}); })),
-      ta,
-      h('p',{class:'note',text:'The check uses fixed rules. It finds wording that usually needs a source or a sign off. It does not judge whether a claim is true.'})
-    ]);
-    var right = h('div',{class:'card'},[
-      h('span',{class:'verdict '+verdict[0], text:verdict[1]}),
-      h('p',{class:'note',text:flags.length+' flag'+(flags.length===1?'':'s')+' found'}),
-      out,
-      h('ul',{class:'flags'}, flags.map(function(f){ return h('li',{},[ h('span',{class:'chip '+(f.sev==='high'?'gap':f.sev==='med'?'hyp':'analyst'), text:f.sev==='high'?'Stop':f.sev==='med'?'Source':'Note'}), h('span',{},[ h('b',{text:'\u201C'+S.text.slice(f.s,f.e)+'\u201D. '}), f.msg ]) ]); }))
-    ]);
-    return [ h('div',{class:'grid'},[left,right]) ];
-  }
+  function stepNo(){ return S.status==='pending'?3:(S.sel?2:1); }
+  function shiftLabel(d,c){ return DAYS[d]+' '+SH[c].name+' shift ('+SH[c].t+')'; }
 
-  /* ---------- launch kit ---------- */
-  function done(r){ return r.s==='Approved' || r.s==='Published'; }
-  function viewKit(){
-    var n = S.kit.length, ready = S.kit.filter(done).length;
-    var pct = Math.round(ready/n*100);
-    var next = S.kit.filter(function(r){ return !done(r); })[0];
-    var head = h('div',{class:'card'},[
-      h('div',{class:'eyebrow',text:'Example release'}),
-      h('div',{class:'big',text:'WFI Agent, announced 1 December 2026'}),
-      h('p',{class:'sub',text:'Statuses are illustrative. I have no view of ATOSS\'s real enablement work.'}),
-      h('div',{class:'prog',role:'progressbar','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':String(pct),'aria-label':'Kit readiness'},[ h('i',{style:'width:'+pct+'%'}) ]),
-      h('b',{text:ready+' of '+n+' assets approved or published ('+pct+'%)'}),
-      next ? h('p',{class:'note',text:'Next up: '+next.a+', owned by '+next.o+'.'}) : h('p',{class:'note',text:'The kit is complete.'}),
-      h('p',{class:'live',id:'live','aria-live':'polite',text:S.msg||''})
-    ]);
-    var rows = S.kit.map(function(r, i){
-      var stale = done(r) && (!r.d || r.d < RELEASE);
-      var sel = h('select',{'aria-label':'Status of '+r.a}, STATUSES.map(function(s){ var o = h('option',{value:s,text:s}); if (s===r.s) o.selected = true; return o; }));
-      sel.addEventListener('change', function(){
-        var v = sel.value;
-        if ((v==='Approved' || v==='Published') && !r.claims){ S.msg = 'Blocked: run the claim check on "'+r.a+'" first.'; }
-        else { r.s = v; S.msg = ''; }
-        render();
+  function rosterCard(){
+    var head=h('tr',{},[h('th',{text:'Team'})].concat(DAYS.map(function(d){ return h('th',{text:d}); })).concat([h('th',{text:'Hours'})]));
+    var rows=PEOPLE.map(function(p,i){
+      var tds=[h('td',{class:'who'},[h('b',{text:p.n}),h('span',{text:p.fork?'Forklift licence':'No forklift licence'})])];
+      S.roster[i].forEach(function(c,d){
+        var isSel=S.sel&&S.sel.p===i&&S.sel.d===d, isTaker=S.ask!==null&&S.ask.to===i&&S.sel&&S.sel.d===d;
+        var cls='cell '+(c==='-'?'':c)+(isSel?' sel':'')+(isTaker?' taker':'');
+        var label=c==='-'?'Off':SH[c].name;
+        var b=h('button',{class:cls,type:'button','aria-label':p.n+', '+DAYS[d]+', '+label+(isSel?', selected to give away':''),'aria-pressed':String(!!isSel),disabled:c==='-'||S.status==='pending',
+          onclick:function(){ S.sel={p:i,d:d}; S.ask=null; S.status='idle'; S.msg=''; render(); }},[ c==='-'?'Off':label, c==='-'?null:h('small',{text:SH[c].t.slice(0,5)+' to '+SH[c].t.slice(-5)}) ]);
+        tds.push(h('td',{},[b]));
       });
-      var cb = h('input',{type:'checkbox','aria-label':'Claims checked for '+r.a}); cb.checked = r.claims;
-      cb.addEventListener('change', function(){ r.claims = cb.checked; if (!r.claims && done(r)) r.s = 'Claim check'; S.msg=''; render(); });
-      return h('tr',{},[
-        h('td',{},[ h('b',{text:r.a}), h('small',{text:r.c+' \u00B7 '+r.o}) ]),
-        h('td',{},[sel]),
-        h('td',{},[ h('label',{style:'display:flex;gap:6px;align-items:center'},[ cb, 'Claims checked' ]) ]),
-        h('td',{},[ h('span',{class:stale?'stale':'', text: r.d ? r.d : 'Never'}), stale ? h('small',{class:'stale',text:'Stale: reviewed before the release'}) : null,
-          h('button',{class:'btn alt sm',type:'button',style:'margin-top:6px',text:'Reviewed today',onclick:function(){ r.d = TODAY; S.msg=''; render(); }}) ])
-      ]);
+      tds.push(h('td',{class:'who',style:'text-align:center'},[h('b',{text:hours(S.roster[i])+' h'})]));
+      return h('tr',{},tds);
     });
-    var tbl = h('div',{class:'card tablewrap'},[ h('table',{},[ h('thead',{},[ h('tr',{},['Asset','Status','Claim check','Last reviewed'].map(function(t){ return h('th',{text:t}); })) ]), h('tbody',{},rows) ]),
-      h('p',{class:'note',text:'Rule: an asset cannot be approved or published until its claims are checked, and an asset reviewed before the release shows as stale.'}),
-      h('button',{class:'btn alt sm',type:'button',style:'margin-top:8px',text:'Start over',onclick:function(){ S = JSON.parse(JSON.stringify(DEFAULT)); S.tab='kit'; S.kit=kitDefault(); render(); }}) ]);
-    return [ head, tbl ];
+    return h('div',{class:'card'},[
+      h('h2',{text:'1. This week\u2019s roster'}),
+      h('p',{class:'sub',text:S.status==='pending'?'Waiting for the manager.':'Click the shift the employee cannot work.'}),
+      h('div',{class:'tw'},[h('table',{},[h('thead',{},[head]),h('tbody',{},rows)])]),
+      h('div',{class:'legend'},[ ['E','Early 06 to 14'],['L','Late 14 to 22, needs forklift licence'],['N','Night 22 to 06, needs forklift licence'] ].map(function(x){ return h('span',{},[h('i',{class:'sw',style:'background:var(--'+x[0].toLowerCase()+')'}),x[1]]); }).concat([h('span',{text:'Every shift is 8 h including a 30 minute break.'})]))
+    ]);
   }
 
-  /* ---------- shell ---------- */
-  var TABS = [['fit','Fit finder'],['cards','Battlecards'],['claims','Claim check'],['kit','Launch kit']];
+  function coverCard(){
+    var p=PEOPLE[S.sel.p], d=S.sel.d, c=S.roster[S.sel.p][d], list=candidates(), firstPass=list.findIndex(function(x){ return x.pass; });
+    var n=list.filter(function(x){ return x.pass; }).length;
+    var kids=[ h('h2',{text:'2. Who can cover?'}), h('div',{class:'bubble',text:p.n+': \u201CI cannot work my '+shiftLabel(d,c)+'.\u201D'}),
+      h('p',{class:'sub',text:n+' of '+list.length+' colleagues can take it. The others are blocked, with the reason.'}) ];
+    list.forEach(function(x,idx){
+      var pp=PEOPLE[x.pi], chosen=S.ask&&S.ask.to===x.pi;
+      kids.push(h('div',{class:'cand '+(x.pass?'pass':'')+(chosen?' chosen':'')},[
+        h('div',{class:'top'},[ h('div',{},[h('b',{text:pp.n}),' ',h('span',{class:'sub',text:x.hours+' h this week'})]),
+          h('div',{},[ idx===firstPass?h('span',{class:'chip best',text:'Best match'}):null,' ', h('span',{class:'chip '+(x.pass?'ok':'bad'),text:x.pass?'Can cover':'Blocked'}) ]) ]),
+        h('ul',{class:'checks'}, x.res.map(function(r){ return h('li',{},[ h('span',{class:'chip '+(r.ok?'ok':'bad'),text:r.ok?'OK':'No'}), h('span',{},[h('b',{text:r.k+'. '}),r.t]) ]); })),
+        x.pass && S.status!=='pending' ? h('div',{class:'row'},[ h('button',{class:'btn',type:'button',text:'Ask '+pp.n+' and send to manager',onclick:function(){ S.ask={to:x.pi,res:x.res}; S.status='pending'; S.msg=''; render(); }}) ]) : null
+      ]));
+    });
+    return h('div',{class:'card'},kids);
+  }
+
+  function managerCard(){
+    var from=PEOPLE[S.sel.p], to=PEOPLE[S.ask.to], d=S.sel.d, c=S.roster[S.sel.p][d];
+    return h('div',{class:'card'},[
+      h('h2',{text:'3. Manager approves'}),
+      h('p',{class:'sub',text:'The manager sees the request and the checks. Nobody can skip this step.'}),
+      h('div',{class:'bubble',text:'Swap request: '+from.n+' gives '+shiftLabel(d,c)+' to '+to.n+'.'}),
+      h('ul',{class:'checks'}, S.ask.res.map(function(r){ return h('li',{},[ h('span',{class:'chip ok',text:'OK'}), h('span',{},[h('b',{text:r.k+'. '}),r.t]) ]); })),
+      h('div',{class:'row'},[
+        h('button',{class:'btn go',type:'button',text:'Approve',onclick:function(){ S.roster[S.sel.p][d]='-'; S.roster[S.ask.to][d]=c; S.msg='Approved. '+to.n+' now works the '+shiftLabel(d,c)+'. '+from.n+' is off. The roster is updated.'; S.sel=null; S.ask=null; S.status='idle'; render(); }}),
+        h('button',{class:'btn no',type:'button',text:'Decline',onclick:function(){ S.msg='Declined. Nothing changed.'; S.ask=null; S.status='idle'; render(); }})
+      ])
+    ]);
+  }
+
   function render(){
-    tabsEl.innerHTML = '';
-    TABS.forEach(function(t){ tabsEl.appendChild(h('button',{class:'tab',type:'button',role:'tab','aria-selected':String(S.tab===t[0]),onclick:function(){ S.tab=t[0]; window.scrollTo(0,0); render(); }, text:t[1]})); });
-    var kids = {fit:viewFit, cards:viewCards, claims:viewClaims, kit:viewKit}[S.tab]();
-    view.innerHTML = '';
-    kids.forEach(function(k){ if (k) view.appendChild(k); });
+    var st=stepNo();
+    var steps=document.getElementById('steps'); steps.innerHTML='';
+    ['Employee picks the shift they cannot work','Assistant finds cover and checks the rules','Manager approves'].forEach(function(t,i){ steps.appendChild(h('li',{class:(i+1===st?'on':''),text:t})); });
+    var v=document.getElementById('view'); v.innerHTML='';
+    if(S.msg) v.appendChild(h('div',{class:'done',role:'status',text:S.msg}));
+    v.appendChild(rosterCard());
+    if(S.sel) v.appendChild(coverCard());
+    if(S.status==='pending'&&S.ask) v.appendChild(managerCard());
+    v.appendChild(h('div',{class:'row'},[ h('button',{class:'btn alt',type:'button',text:'Start over',onclick:function(){ S=fresh(); render(); }}) ]));
+    v.appendChild(h('p',{class:'note',text:'This demo uses fixed rules. At ATOSS the WFI Agent would do the finding and checking, with the same rule that authorised people approve.'}));
   }
   render();
 
-  /* quiet checks of the pure logic */
   try{
-    console.assert(recommend({size:'s',reach:'one',need:'time',tool:'none'}).top==='crew','small simple -> crew');
-    console.assert(recommend({size:'l',reach:'multi',need:'forecast',tool:'none'}).top==='ases','large multi -> suite');
-    console.assert(analyze(SAMPLES[1][1]).length===0,'clean sample has no flags');
-    console.assert(analyze(SAMPLES[0][1]).length>=3,'overclaim sample has flags');
+    var c=candidates(), by={}; c.forEach(function(x){ by[PEOPLE[x.pi].n]=x; });
+    console.assert(by.Farid.pass&&by.Ben.pass,'Farid and Ben pass');
+    console.assert(!by.Chloe.pass&&!by.Chloe.res[0].ok,'Chloe blocked by rest');
+    console.assert(!by.David.pass&&!by.David.res[2].ok&&by.David.res[0].ok,'David blocked by licence only');
+    console.assert(!by.Eva.pass&&!by.Eva.res[1].ok&&by.Eva.res[0].ok,'Eva blocked by hours only');
+    console.assert(c[0].pi===5,'Farid is best match');
   }catch(e){}
 })();
 </script>
